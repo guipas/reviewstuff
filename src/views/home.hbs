@@ -1,0 +1,25 @@
+<section class="hero">
+  <h1>Everything I've rated</h1>
+  <p class="hero-sub">A personal journal of reviews</p>
+</section>
+
+{{#if categories.length}}
+  <nav class="categories-row" aria-label="Categories">
+    {{#each categories}}
+      <a href="/{{slug}}" class="category-pill">{{name}}</a>
+    {{/each}}
+  </nav>
+{{/if}}
+
+<section class="reviews-feed">
+  <h2>Recent reviews</h2>
+  {{#if reviews.length}}
+    <div class="reviews-grid">
+      {{#each reviews}}
+        {{> review-card}}
+      {{/each}}
+    </div>
+  {{else}}
+    <p class="empty">No reviews yet — use the API to add some!</p>
+  {{/if}}
+</section>

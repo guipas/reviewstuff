@@ -1,0 +1,57 @@
+<nav class="breadcrumb">
+  <a href="/">Home</a>
+  <span>/</span>
+  <a href="/{{category.slug}}">{{category.name}}</a>
+  <span>/</span>
+  <span>{{target.name}}</span>
+</nav>
+
+<section class="target-header">
+  {{#if target.image_path}}
+    <div class="target-hero-image">
+      <img src="/uploads/{{target.image_path}}" alt="{{target.name}}" />
+    </div>
+  {{/if}}
+  <div class="target-meta">
+    <h1>{{target.name}}</h1>
+    {{#if target.description}}
+      <p class="target-description">{{target.description}}</p>
+    {{/if}}
+    {{#if avgScore}}
+      <div class="avg-score">
+        {{{ratingIcons avgScore category.max_rating category.rating_icon}}}
+        <strong>{{avgScore}}</strong>&thinsp;/&thinsp;{{category.max_rating}}
+        <span class="review-count">({{reviews.length}} {{pluralize reviews.length "review"}})</span>
+      </div>
+    {{else}}
+      <p class="no-reviews">No reviews yet.</p>
+    {{/if}}
+  </div>
+</section>
+
+<section class="reviews-section">
+  <h2>Reviews</h2>
+  {{#if reviews.length}}
+    <div class="reviews-list">
+      {{#each reviews}}
+        <article class="review-item">
+          <div class="review-score-row">
+            {{{ratingIcons score ../category.max_rating ../category.rating_icon}}}
+            <span class="score-label">{{score}}/{{../category.max_rating}}</span>
+            <time class="review-date" datetime="{{reviewed_at}}">{{formatDate reviewed_at}}</time>
+          </div>
+          {{#if image_path}}
+            <div class="review-image">
+              <img src="/uploads/{{image_path}}" alt="Review photo" loading="lazy" />
+            </div>
+          {{/if}}
+          {{#if comment}}
+            <p class="review-comment">{{comment}}</p>
+          {{/if}}
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <p class="empty">No reviews yet for this item.</p>
+  {{/if}}
+</section>

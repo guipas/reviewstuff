@@ -1,0 +1,37 @@
+<section class="page-header">
+  <h1>{{category.name}}</h1>
+  {{#if category.description}}
+    <p>{{category.description}}</p>
+  {{/if}}
+</section>
+
+<section class="targets-list">
+  <h2>{{targets.length}} {{pluralize targets.length category.name}} rated</h2>
+  {{#if targets.length}}
+    <div class="targets-grid">
+      {{#each targets}}
+        <a href="/{{../category.slug}}/{{slug}}" class="target-card">
+          {{#if image_path}}
+            <div class="target-image">
+              <img src="/uploads/{{image_path}}" alt="{{name}}" loading="lazy" />
+            </div>
+          {{/if}}
+          <div class="target-info">
+            <h3>{{name}}</h3>
+            {{#if avg_score}}
+              <div class="target-score">
+                {{{ratingIcons avg_score ../category.max_rating ../category.rating_icon}}}
+                <span class="score-avg">{{avg_score}}</span>
+                <span class="review-count">({{review_count}} {{pluralize review_count "review"}})</span>
+              </div>
+            {{else}}
+              <p class="no-reviews">Not yet rated</p>
+            {{/if}}
+          </div>
+        </a>
+      {{/each}}
+    </div>
+  {{else}}
+    <p class="empty">Nothing in this category yet.</p>
+  {{/if}}
+</section>

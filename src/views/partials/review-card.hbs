@@ -1,0 +1,21 @@
+<article class="review-card">
+  <div class="review-header">
+    <div class="review-target">
+      <a href="/{{category_slug}}/{{target_slug}}">{{target_name}}</a>
+      <span class="review-category">{{category_name}}</span>
+    </div>
+    <div class="review-score">
+      {{{ratingIcons score max_rating rating_icon}}}
+      <span class="score-number">{{score}}/{{max_rating}}</span>
+    </div>
+  </div>
+  {{#if image_path}}
+    <div class="review-image">
+      <img src="/uploads/{{image_path}}" alt="Photo for {{target_name}}" loading="lazy" />
+    </div>
+  {{/if}}
+  {{#if comment}}
+    <p class="review-comment">{{comment}}</p>
+  {{/if}}
+  <time class="review-date" datetime="{{reviewed_at}}">{{formatDate reviewed_at}}</time>
+</article>
